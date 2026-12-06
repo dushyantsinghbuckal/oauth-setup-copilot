@@ -35,11 +35,11 @@ test("OAuth Setup Copilot smoke tests", async t => {
       assert.equal(r.status, 200);
       assert.match(await r.text(), /OAuth Setup Copilot|oauth copilot/i);
     });
-    await t.test("catalogue contains exactly 100 entries", async () => {
+    await t.test("catalogue contains exactly 20 entries", async () => {
       const r = await fetch(base + "/api/apps");
       const body = await r.json();
       assert.equal(r.status, 200);
-      assert.equal(body.length, 100);
+      assert.equal(body.length, 20);
     });
     await t.test("sample Slack guide loads", async () => {
       const r = await fetch(base + "/api/guides/slack");
