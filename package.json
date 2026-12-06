@@ -1,15 +1,16 @@
 {
   "name": "oauth-setup-copilot-public-demo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Public, demo-only OAuth setup guide library. No AI API, keys, passwords, or authentication.",
+  "description": "AI-assisted OAuth setup research with Google Search grounding and persistent shareable guides.",
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
   },
   "engines": {
     "node": ">=18"
