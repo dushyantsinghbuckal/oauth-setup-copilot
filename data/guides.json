@@ -1,0 +1,184 @@
+[
+  {
+    "id": "google-calendar",
+    "name": "Google Calendar",
+    "provider": "Google",
+    "category": "Productivity",
+    "description": "Connect an application to Google Calendar using Google's OAuth 2.0 platform.",
+    "difficulty": "Medium",
+    "activeMinutes": "About 30\u201360 minutes for a basic test setup; varies by project and consent configuration.",
+    "approvalWait": "Testing mode is generally suitable for development. Verification may be required for certain scopes and public distribution; check current Google requirements.",
+    "approvalStatus": "Provider-specific verification requirements must be checked for the scopes and audience you choose.",
+    "oauthSupport": "Confirmed",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.events",
+      "https://www.googleapis.com/auth/calendar.readonly"
+    ],
+    "steps": [
+      {
+        "title": "Open Google Cloud Console",
+        "detail": "Create or select a Google Cloud project for your integration.",
+        "url": "https://console.cloud.google.com/"
+      },
+      {
+        "title": "Enable the Google Calendar API",
+        "detail": "In APIs & Services, open the API Library, find Google Calendar API, and enable it for the project.",
+        "url": "https://console.cloud.google.com/apis/library/calendar-json.googleapis.com"
+      },
+      {
+        "title": "Configure the OAuth consent screen",
+        "detail": "Configure the app name, support email, audience, and contact details. Add only the scopes your app needs.",
+        "url": "https://console.cloud.google.com/auth/overview"
+      },
+      {
+        "title": "Create OAuth credentials",
+        "detail": "Create an OAuth client ID and choose the application type that matches your integration. Add exact authorized redirect URIs.",
+        "url": "https://console.cloud.google.com/auth/clients"
+      },
+      {
+        "title": "Test the authorization flow",
+        "detail": "Use a development account, approve the requested permissions, and confirm your callback receives the authorization response.",
+        "url": "https://developers.google.com/identity/protocols/oauth2"
+      }
+    ],
+    "blockers": [
+      "Sensitive or restricted scopes can trigger additional verification or security assessment.",
+      "Redirect URI values must match exactly.",
+      "External apps in testing mode can have user and test-user limitations."
+    ],
+    "sources": [
+      {
+        "title": "Google OAuth 2.0 documentation",
+        "url": "https://developers.google.com/identity/protocols/oauth2"
+      },
+      {
+        "title": "Google Auth Platform overview",
+        "url": "https://developers.google.com/identity"
+      }
+    ],
+    "verifiedNote": "Sample guide based on linked official documentation. Provider interfaces and policies can change; confirm current requirements before production use."
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "provider": "Slack",
+    "category": "Communication",
+    "description": "Create a Slack app and configure OAuth permissions so a workspace can install your integration.",
+    "difficulty": "Medium",
+    "activeMinutes": "About 20\u201345 minutes for a basic development app; varies with scopes and distribution.",
+    "approvalWait": "Workspace installation and any directory or distribution review are separate. Check Slack's current policies for your distribution model.",
+    "approvalStatus": "Workspace authorization is required. Additional review may apply depending on distribution and requested permissions.",
+    "oauthSupport": "Confirmed",
+    "scopes": [
+      "chat:write",
+      "channels:read",
+      "users:read"
+    ],
+    "steps": [
+      {
+        "title": "Open the Slack API dashboard",
+        "detail": "Sign in and create a new app, either from scratch or from an app manifest.",
+        "url": "https://api.slack.com/apps"
+      },
+      {
+        "title": "Choose the development workspace",
+        "detail": "Select the workspace where you will build and test the integration.",
+        "url": "https://api.slack.com/apps"
+      },
+      {
+        "title": "Configure OAuth redirect URLs",
+        "detail": "Add the exact callback URL used by your application under OAuth & Permissions.",
+        "url": "https://api.slack.com/authentication/oauth-v2"
+      },
+      {
+        "title": "Select bot and user scopes",
+        "detail": "Add the minimum bot or user token scopes needed for your use case. Avoid requesting broad permissions without a clear reason.",
+        "url": "https://api.slack.com/scopes"
+      },
+      {
+        "title": "Install and test the app",
+        "detail": "Install it to the development workspace, approve the requested permissions, and test the OAuth callback and API calls.",
+        "url": "https://api.slack.com/authentication/oauth-v2"
+      }
+    ],
+    "blockers": [
+      "A workspace administrator may restrict app installation.",
+      "Changing scopes can require reinstallation and renewed authorization.",
+      "Distribution outside your development workspace has additional requirements."
+    ],
+    "sources": [
+      {
+        "title": "Slack API apps",
+        "url": "https://api.slack.com/apps"
+      },
+      {
+        "title": "Slack OAuth documentation",
+        "url": "https://api.slack.com/authentication/oauth-v2"
+      },
+      {
+        "title": "Slack OAuth scopes",
+        "url": "https://api.slack.com/scopes"
+      }
+    ],
+    "verifiedNote": "Sample guide based on linked official Slack documentation. Confirm current workspace and distribution policies."
+  },
+  {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "provider": "HubSpot",
+    "category": "CRM",
+    "description": "Register a HubSpot developer app and configure OAuth for connecting customer accounts.",
+    "difficulty": "Medium",
+    "activeMinutes": "About 30\u201360 minutes for a basic test integration; varies by app configuration.",
+    "approvalWait": "Not estimated. Marketplace listing and review, if pursued, are separate from creating and testing a developer app.",
+    "approvalStatus": "OAuth is supported for applicable app types. Marketplace and production requirements should be checked separately.",
+    "oauthSupport": "Confirmed",
+    "scopes": [
+      "crm.objects.contacts.read",
+      "crm.objects.contacts.write"
+    ],
+    "steps": [
+      {
+        "title": "Open the HubSpot developer platform",
+        "detail": "Sign in to the developer account and open the app management area.",
+        "url": "https://developers.hubspot.com/"
+      },
+      {
+        "title": "Create an app",
+        "detail": "Create a new app and provide its basic name and description.",
+        "url": "https://developers.hubspot.com/docs/api/creating-an-app"
+      },
+      {
+        "title": "Configure OAuth settings",
+        "detail": "Set the redirect URL to the exact callback endpoint in your integration.",
+        "url": "https://developers.hubspot.com/docs/api/working-with-oauth"
+      },
+      {
+        "title": "Choose required scopes",
+        "detail": "Select only the CRM and other scopes your integration needs. Explain the purpose of each permission.",
+        "url": "https://developers.hubspot.com/docs/api/working-with-oauth"
+      },
+      {
+        "title": "Test account authorization",
+        "detail": "Install or connect the app to a test account, complete consent, and validate the callback and token handling.",
+        "url": "https://developers.hubspot.com/docs/api/working-with-oauth"
+      }
+    ],
+    "blockers": [
+      "Requested scopes must match the functionality and app configuration.",
+      "Redirect URLs must match the configured callback.",
+      "Marketplace distribution has requirements beyond private app testing."
+    ],
+    "sources": [
+      {
+        "title": "HubSpot developer documentation",
+        "url": "https://developers.hubspot.com/"
+      },
+      {
+        "title": "HubSpot OAuth guide",
+        "url": "https://developers.hubspot.com/docs/api/working-with-oauth"
+      }
+    ],
+    "verifiedNote": "Sample guide based on linked official HubSpot documentation. Confirm current app-type and marketplace requirements."
+  }
+]

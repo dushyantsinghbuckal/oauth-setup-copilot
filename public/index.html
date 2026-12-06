@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A demo library of OAuth setup guides for developers.">
+  <title>OAuth Setup Copilot — Public Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">O</span><div><strong>oauth copilot</strong><small>DEVELOPER TOOLKIT</small></div></div>
+      <p class="eyebrow">WORKSPACE</p>
+      <button class="nav active" id="discoverBtn">▦ &nbsp; Discover integrations</button>
+      <p class="eyebrow library-label">YOUR LIBRARY <span id="libraryCount">3</span></p>
+      <div id="library" class="library"></div>
+      <div class="sidebar-bottom"><span class="dot"></span> Demo library ready <span class="version">DEMO 1.0</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><span>Workspace　/　Integrations</span><span class="top-note">DEMO — NOT LIVE RESEARCH</span></header>
+      <section class="hero">
+        <div class="kicker">✳ &nbsp; OAUTH SETUP, SIMPLIFIED</div>
+        <h1>Connect any app.<br><em>Skip the guesswork.</em></h1>
+        <p class="subtitle">Sample OAuth setup guides for developers and AI agent builders. Understand the steps, likely effort, and potential blockers.</p>
+        <form id="searchForm" class="search">
+          <span>⌕</span><input id="appName" placeholder="Search an app or enter an app website…" autocomplete="off">
+          <button type="submit">Generate guide ↗</button>
+        </form>
+        <p class="hint">Try “Google Calendar”, “Slack”, “HubSpot”, or submit an unfamiliar app.</p>
+        <div id="notice" class="notice hidden"></div>
+      </section>
+      <section class="content">
+        <div class="section-heading"><div><p class="kicker">START HERE</p><h2>Explore sample integrations</h2></div><span class="muted">3 sample guides</span></div>
+        <div id="cards" class="cards"></div>
+        <div id="guidePanel" class="guide-panel hidden"></div>
+        <div class="demo-note"><strong>Important demo limitation</strong><p>Known apps show curated sample guidance with official documentation links. Unknown apps produce a research checklist only; this demo does not browse the web, verify provider requirements, or generate AI research.</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
