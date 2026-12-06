@@ -4,7 +4,7 @@ AI-assisted OAuth setup research for developers and AI agent builders.
 
 ## What it does
 - Browse sample guides for Google Calendar, Slack and HubSpot.
-- Research an unfamiliar app name or website using Gemini 2.5 Flash with Google Search grounding.
+- Research an unfamiliar app name or website using Gemini 3.5 Flash-Lite with Google Search grounding.
 - Separate hands-on setup estimates from external approval waiting.
 - Show scopes, setup steps, blockers, source links, what was and was not tested, and uncertainties.
 - Save generated guides in PostgreSQL and share them using a stable URL.
@@ -20,7 +20,7 @@ npm install
 Set environment variables in your shell or a local, untracked `.env` file:
 - `GEMINI_API_KEY`: server-side Gemini API key
 - `DATABASE_URL`: PostgreSQL connection string
-- `GEMINI_MODEL`: optional; defaults to `gemini-2.5-flash`
+- `GEMINI_MODEL`: optional; defaults to `gemini-3.5-flash-lite`
 - `PORT`: optional; Render provides this automatically
 
 Do not commit `.env`, API keys, database URLs, OAuth client secrets, or tokens.
@@ -34,7 +34,7 @@ Open http://localhost:10000.
 2. Build command: `npm install`
 3. Start command: `npm start`
 4. Add `GEMINI_API_KEY` and `DATABASE_URL` under Environment.
-5. Optional: set `GEMINI_MODEL=gemini-2.5-flash`.
+5. Optional: set `GEMINI_MODEL=gemini-3.5-flash-lite`.
 6. Deploy and verify `/api/health`.
 
 The service creates its `guides` table and index automatically at startup. PostgreSQL is used because Render instance filesystems may be ephemeral.
@@ -67,3 +67,8 @@ Gemini and database credentials are read only from server environment variables.
 
 ## License
 Educational take-home project.
+
+
+### Gemini API note
+
+The research backend uses Google's Interactions API with `gemini-3.5-flash-lite` and Google Search grounding. The previous `gemini-2.5-flash` GenerateContent integration is obsolete for this deployment. Google documents the Interactions API as the recommended interface for new integrations.
