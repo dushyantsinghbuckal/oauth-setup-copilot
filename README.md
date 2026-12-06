@@ -4,9 +4,9 @@ OAuth Setup Copilot helps developers and AI-agent builders investigate OAuth set
 
 ## Live demo and repository
 
-- Render demo: https://oauth-setup-copilot-1.onrender.com
+- Render demo: https://oauth-setup-copilot.onrender.com
 - GitHub: https://github.com/dushyantsinghbuckal/oauth-setup-copilot
-- Active development branch: `feature/live-oauth-research-agent`
+- Deployed production branch: `main`
 
 ## What it does
 
