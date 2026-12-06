@@ -170,6 +170,11 @@ Requirements: distinguish active hands-on setup time from external review/approv
       tested: cleanArray(data.tested),
       notTested: cleanArray(data.notTested),
       uncertainties: cleanArray(data.uncertainties),
+      agentCan: cleanArray(data.agentCan || ["Research public provider documentation and summarize requirements.", "Prepare checklists and flag uncertainties."]),
+      developerMust: cleanArray(data.developerMust || ["Sign in to the provider portal and create/configure the OAuth application.", "Approve scopes, configure redirect URIs, and complete provider verification.", "Secure credentials and test the live authorization flow."]),
+      confidence: sources.length >= 4 ? "Medium" : sources.length > 0 ? "Low" : "Insufficient evidence",
+      lastResearched: new Date().toISOString(),
+      evidenceCoverage: sources.length ? "Google Search citations returned; manually verify each claim." : "No citations returned; provider-specific claims are unverified.",
       verifiedNote: "AI-assisted public-web research. Google Search citations are shown where returned. No provider console login, OAuth app creation, credential exchange, or live OAuth flow was performed. Confirm current provider requirements before production use.",
       generated: true,
       createdAt: new Date().toISOString()
@@ -198,12 +203,16 @@ app.get("/api/health", async (_req, res) => {
   });
 });
 
-app.get("/api/apps", async (_req, res) => {
+app.get("/api/apps", async (req, res) => {
   try {
     const { default: fs } = await import("node:fs/promises");
     const guides = JSON.parse(await fs.readFile(path.join(ROOT, "data", "guides.json"), "utf8"));
-    res.json(guides.map(({ id, name, provider, category, description, difficulty }) =>
-      ({ id, name, provider, category, description, difficulty })));
+    const catalog = JSON.parse(await fs.readFile(path.join(ROOT, "data", "apps-catalog.json"), "utf8"));
+    const entries = [...guides.map(g => ({ ...g, hasGuide: true })), ...catalog.filter(item => !guides.some(g => g.id === item.id)).map(item => ({ ...item, hasGuide: false, difficulty: "Research on demand" }))];
+    const q = String(req.query.q || "").trim().toLowerCase();
+    const category = String(req.query.category || "").trim().toLowerCase();
+    const filtered = entries.filter(item => (!q || [item.name, item.provider, item.category].some(v => String(v || "").toLowerCase().includes(q))) && (!category || String(item.category || "").toLowerCase() === category));
+    res.json(filtered.map(({ id, name, provider, category, description, difficulty, hasGuide, website }) => ({ id, name, provider, category, description, difficulty, hasGuide, website })));
   } catch (error) {
     console.error("Library error:", error.message);
     res.status(500).json({ error: "Could not load the app library." });
@@ -227,6 +236,18 @@ app.get("/api/guides/:id", async (req, res) => {
   }
 });
 
+app.post("/api/feedback", async (req, res) => {
+  const guideId = String(req.body?.guideId || "").trim();
+  const type = String(req.body?.type || "");
+  const details = String(req.body?.feedback || "").trim().slice(0, 2000);
+  if (!guideId || !["incorrect", "outdated", "helpful"].includes(type)) return res.status(400).json({ error: "Choose a feedback type for this guide." });
+  if (!pool) return res.status(503).json({ error: "Feedback storage is unavailable." });
+  try {
+    await pool.query("CREATE TABLE IF NOT EXISTS guide_feedback (id BIGSERIAL PRIMARY KEY, guide_id TEXT NOT NULL, feedback_type TEXT NOT NULL, details TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
+    await pool.query("INSERT INTO guide_feedback (guide_id, feedback_type, details) VALUES ($1, $2, $3)", [guideId, type, details]);
+    res.status(201).json({ ok: true });
+  } catch (error) { console.error("Feedback save error:", error.message); res.status(500).json({ error: "Could not save feedback." }); }
+});
 app.post("/api/generate", generationLimit, async (req, res) => {
   const appName = String(req.body?.appName || "").trim();
   if (appName.length < 2 || appName.length > 160) {
