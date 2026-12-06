@@ -13,28 +13,30 @@
       <div class="brand"><span class="brand-mark">O</span><div><strong>oauth copilot</strong><small>DEVELOPER TOOLKIT</small></div></div>
       <p class="eyebrow">WORKSPACE</p>
       <button class="nav active" id="discoverBtn">▦ &nbsp; Discover integrations</button>
-      <p class="eyebrow library-label">YOUR LIBRARY <span id="libraryCount">3</span></p>
+      <p class="eyebrow library-label">APP CATALOGUE <span id="libraryCount">100</span></p>
+      <input id="librarySearch" class="library-search" placeholder="Filter 100 apps…" aria-label="Filter apps">
+      <select id="categoryFilter" class="category-filter" aria-label="Filter by category"><option value="">All categories</option></select>
       <div id="library" class="library"></div>
       <div class="sidebar-bottom"><span class="dot"></span> Demo library ready <span class="version">DEMO 1.0</span></div>
     </aside>
     <main class="main">
-      <header class="topbar"><span>Workspace　/　Integrations</span><span class="top-note">DEMO — NOT LIVE RESEARCH</span></header>
+      <header class="topbar"><span>Workspace　/　Integrations</span><span class="top-note">AI-ASSISTED PUBLIC-WEB RESEARCH</span></header>
       <section class="hero">
         <div class="kicker">✳ &nbsp; OAUTH SETUP, SIMPLIFIED</div>
         <h1>Connect any app.<br><em>Skip the guesswork.</em></h1>
-        <p class="subtitle">Sample OAuth setup guides for developers and AI agent builders. Understand the steps, likely effort, and potential blockers.</p>
+        <p class="subtitle">Research OAuth setup for unfamiliar apps. Review evidence, scopes, setup effort, approval waits, and potential blockers.</p>
         <form id="searchForm" class="search">
           <span>⌕</span><input id="appName" placeholder="Search an app or enter an app website…" autocomplete="off">
           <button type="submit">Generate guide ↗</button>
         </form>
-        <p class="hint">Try “Google Calendar”, “Slack”, “HubSpot”, or submit an unfamiliar app.</p>
+        <p class="hint">Try Google Calendar, Slack, HubSpot, Notion, Linear, Shopify, or any other app.</p>
         <div id="notice" class="notice hidden"></div>
       </section>
       <section class="content">
-        <div class="section-heading"><div><p class="kicker">START HERE</p><h2>Explore sample integrations</h2></div><span class="muted">3 sample guides</span></div>
+        <div class="section-heading"><div><p class="kicker">APP DIRECTORY</p><h2>Explore 100 integrations</h2></div><span class="muted">3 curated guides · 97 research-on-demand entries</span></div>
         <div id="cards" class="cards"></div>
         <div id="guidePanel" class="guide-panel hidden"></div>
-        <div class="demo-note"><strong>Important demo limitation</strong><p>Known apps show curated sample guidance with official documentation links. Unknown apps produce a research checklist only; this demo does not browse the web, verify provider requirements, or generate AI research.</p></div>
+        <div class="demo-note"><strong>Important demo limitation</strong><p>Unknown apps are researched using public web sources. Review linked evidence and uncertainty notes; no provider console or live OAuth flow is tested.</p></div>
       </section>
     </main>
   </div>
