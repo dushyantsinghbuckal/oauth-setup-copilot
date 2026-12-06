@@ -1,64 +1,75 @@
-# OAuth Setup Copilot — Public Demo
+# OAuth Setup Copilot
 
-A small public demo of an OAuth setup guide library.
+## Overview
 
-## Important limitations
+OAuth Setup Copilot is a public, demo-only developer toolkit designed to simplify OAuth integration setup.
 
-- No OpenAI SDK, API key, password, login, or authentication.
-- Three sample guides are included: Google Calendar, Slack, and HubSpot.
-- The unknown-app flow creates a research checklist only. It does not browse the web, call an AI model, or verify provider requirements.
-- Treat all sample guidance as a starting point. Confirm current requirements in official provider documentation.
+It provides structured OAuth setup guides, integration information, configuration steps, required scopes, approval information and troubleshooting guidance.
 
-## Requirements
+## Features
 
-- Node.js 18 or newer
-- npm
+- Preloaded OAuth integration guides.
+- Google Calendar, Slack and HubSpot examples.
+- Searchable integration library.
+- Step-by-step setup instructions.
+- OAuth scopes and configuration guidance.
+- Approval and implementation information.
+- Unknown application research checklist.
+- Troubleshooting guidance.
+- Public access without login or registration.
 
-## Run locally (Windows PowerShell)
+## Technology Stack
 
-Open a terminal in the folder containing the root `package.json`, then run:
+- Frontend: HTML, CSS and JavaScript (as implemented in the project).
+- Backend: Node.js.
+- Server: Express.js.
+- Data: JSON files.
+- Hosting: Render.
+- Version Control: GitHub.
 
-```powershell
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/dushyantsinghbuckal/oauth-setup-copilot.git
+cd oauth-setup-copilot
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the application:
+
+```bash
 npm start
 ```
 
-Open http://localhost:10000
+## API Endpoints
 
-Health check: http://localhost:10000/api/health
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Health check |
+| GET | /api/apps | Integration library |
+| GET | /api/guides/:id | Retrieve a guide |
 
-## Development
+## Demo Limitations
 
-```powershell
-npm run dev
-```
+This is an educational demonstration project.
 
-## Deploy on Render
+It does not perform live OAuth authorization, connect to third-party accounts, or provide live AI-powered web research.
 
-Create a new **Web Service** connected to this GitHub repository.
+Generated research checklists should not be treated as verified provider documentation.
 
-- Runtime: Node
-- Root Directory: leave blank
-- Build Command: `npm install`
-- Start Command: `npm start`
-- Health Check Path: `/api/health`
-- Environment Variables: none
+No API keys, passwords, login or registration are required.
 
-Render provides the `PORT` environment variable automatically.
+## Deployment
 
-## Project structure
+The application is publicly hosted on Render.
 
-```text
-oauth-setup-copilot-public-demo/
-├── data/
-│   └── guides.json
-├── public/
-│   ├── app.js
-│   ├── index.html
-│   └── style.css
-├── server/
-│   └── index.js
-├── .gitignore
-├── package.json
-└── README.md
-```
+## Repository
+
+https://github.com/dushyantsinghbuckal/oauth-setup-copilot
