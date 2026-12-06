@@ -101,7 +101,7 @@ Requirements: distinguish active hands-on setup time from external review/approv
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         tools: [{ google_search: {} }],
-        generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+        generationConfig: { temperature: 0.2, maxOutputTokens: 4096 }
       })
     });
     const payload = await response.json().catch(() => ({}));
@@ -182,7 +182,7 @@ app.get("/api/apps", async (_req, res) => {
 
 app.get("/api/guides/:id", async (req, res) => {
   try {
-    if (pool) {
+    if (pool && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(req.params.id)) {
       const result = await pool.query("SELECT guide FROM guides WHERE id = $1", [req.params.id]);
       if (result.rowCount) return res.json(result.rows[0].guide);
     }
