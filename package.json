@@ -3,10 +3,11 @@
   "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "AI-assisted OAuth setup research with Google Search grounding and persistent shareable guides.",
+  "description": "AI-assisted OAuth setup research copilot with a 100-app catalogue, evidence transparency and persistent shareable guides.",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node --watch server/index.js"
+    "dev": "node --watch server/index.js",
+    "test": "node --test"
   },
   "dependencies": {
     "express": "^4.21.2",
