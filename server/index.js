@@ -211,7 +211,7 @@ app.get("/api/apps", async (req, res) => {
     const entries = [...guides.map(g => ({ ...g, hasGuide: true })), ...catalog.filter(item => !guides.some(g => g.id === item.id)).map(item => ({ ...item, hasGuide: false, difficulty: "Research on demand" }))];
     const q = String(req.query.q || "").trim().toLowerCase();
     const category = String(req.query.category || "").trim().toLowerCase();
-    const filtered = entries.filter(item => (!q || [item.name, item.provider, item.category].some(v => String(v || "").toLowerCase().includes(q))) && (!category || String(item.category || "").toLowerCase() === category));
+    const filtered = entries.filter(item => (!q || [item.name, item.provider, item.category].some(v => String(v || "").toLowerCase().includes(q))) && (!category || String(item.category || "").toLowerCase() === category)).slice(0, 100);
     res.json(filtered.map(({ id, name, provider, category, description, difficulty, hasGuide, website }) => ({ id, name, provider, category, description, difficulty, hasGuide, website })));
   } catch (error) {
     console.error("Library error:", error.message);
