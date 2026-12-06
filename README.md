@@ -10,7 +10,7 @@ OAuth Setup Copilot helps developers and AI-agent builders investigate OAuth set
 
 ## What it does
 
-- Search a catalogue of 100 integration providers. The catalogue is an app discovery index, **not 100 pre-verified OAuth guides**.
+- Search a catalogue of 20 integration providers. The catalogue is an app discovery index, **not 100 pre-verified OAuth guides**.
 - Open curated sample guides for Google Calendar, Slack and HubSpot.
 - Research an unfamiliar app using Gemini with Google Search grounding.
 - Generate shareable research guides and persist them in PostgreSQL.
@@ -69,7 +69,7 @@ On startup the service creates the `guides` table and index. The feedback endpoi
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/health` | Reports service, AI-key presence and DB configuration (never returns secrets) |
-| GET | `/api/apps` | Returns up to 100 catalogue entries; optional `q` and `category` filters |
+| GET | `/api/apps` | Returns up to 20 catalogue entries; optional `q` and `category` filters |
 | GET | `/api/guides/:id` | Loads a sample guide or persisted generated guide |
 | POST | `/api/generate` | Researches and persists an unfamiliar app guide |
 | POST | `/api/feedback` | Stores incorrect/outdated/helpful feedback |
