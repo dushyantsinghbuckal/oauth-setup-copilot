@@ -9,7 +9,10 @@ const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const PORT = Number(process.env.PORT || 10000);
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const configuredModel = process.env.GEMINI_MODEL || "";
+const MODEL = configuredModel && configuredModel !== "gemini-2.5-flash"
+  ? configuredModel
+  : "gemini-3.5-flash-lite";
 const pool = process.env.DATABASE_URL ? new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_URL.includes("neon.tech") ? { rejectUnauthorized: false } : undefined,
@@ -92,32 +95,59 @@ Return ONLY a JSON object with these fields:
 }
 Requirements: distinguish active hands-on setup time from external review/approval waiting. Time estimates must be clearly marked estimates and explain assumptions. Provide 4-8 ordered steps. Use least-privilege scopes only when official sources support them; otherwise state that scopes need confirmation. Include practical OAuth details such as app registration, redirect URI, consent, testing, distribution and token handling where applicable. Never claim you logged into a provider, created an app, obtained credentials, submitted an approval, or tested a live OAuth flow. In tested, say public documentation/search was reviewed only; no provider console or live OAuth test was performed. Include explicit uncertainty for any unverified point. URLs must be direct https links and preferably official domains.`;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 45000);
+  const timer = setTimeout(() => controller.abort(), 60000);
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, {
+    // Google recommends the Interactions API for new Gemini integrations.
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": process.env.GEMINI_API_KEY
+      },
       signal: controller.signal,
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 4096 }
+        model: MODEL,
+        input: prompt,
+        tools: [{ type: "google_search" }],
+        store: false
       })
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
       const message = payload?.error?.message || "Gemini research request failed.";
-      const error = new Error(response.status === 429 ? "Gemini free-tier quota is temporarily exhausted. Try again later." : message);
+      const error = new Error(response.status === 429
+        ? "Gemini quota is temporarily exhausted. Check Google AI Studio usage and retry later."
+        : message);
       error.status = response.status === 429 ? 429 : 502;
       throw error;
     }
-    const candidate = payload?.candidates?.[0];
-    const text = (candidate?.content?.parts || []).map(p => p.text || "").join("\n");
+    if (payload.status && payload.status !== "completed") {
+      const error = new Error(`Gemini interaction did not complete (status: ${payload.status}). Please retry.`);
+      error.status = 502;
+      throw error;
+    }
+    const outputBlocks = (payload.steps || [])
+      .filter(step => step.type === "model_output")
+      .flatMap(step => step.content || [])
+      .filter(block => block.type === "text");
+    const text = outputBlocks.map(block => block.text || "").join("\\n").trim();
+    if (!text) {
+      const error = new Error("Gemini returned no guide text. Please retry.");
+      error.status = 502;
+      throw error;
+    }
     const data = extractJson(text);
     const allowedDifficulty = ["Easy", "Medium", "Hard", "Unknown"];
     const allowedOauth = ["Confirmed", "Not confirmed", "Not supported"];
     const cleanArray = value => Array.isArray(value) ? value.map(v => String(v).slice(0, 700)).slice(0, 15) : [];
-    const sources = sourceList(candidate, data.sources);
+    const citationSources = outputBlocks.flatMap(block => block.annotations || [])
+      .filter(annotation => annotation.type === "url_citation" && /^https:\/\//i.test(annotation.url || ""))
+      .map(annotation => ({
+        title: String(annotation.title || new URL(annotation.url).hostname).slice(0, 180),
+        url: annotation.url,
+        evidence: "Google Search citation"
+      }));
+    const sources = [...new Map(citationSources.map(source => [source.url, source])).values()].slice(0, 12);
     return {
       id: randomUUID(),
       name: appName,
@@ -140,7 +170,7 @@ Requirements: distinguish active hands-on setup time from external review/approv
       tested: cleanArray(data.tested),
       notTested: cleanArray(data.notTested),
       uncertainties: cleanArray(data.uncertainties),
-      verifiedNote: "AI-assisted public-web research. Sources are linked for review. No provider console login, OAuth app creation, credential exchange, or live OAuth flow was performed. Confirm current provider requirements before production use.",
+      verifiedNote: "AI-assisted public-web research. Google Search citations are shown where returned. No provider console login, OAuth app creation, credential exchange, or live OAuth flow was performed. Confirm current provider requirements before production use.",
       generated: true,
       createdAt: new Date().toISOString()
     };
