@@ -14,60 +14,11 @@
     "description": "Asana integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "trello",
-    "name": "Trello",
-    "provider": "Trello",
-    "category": "Productivity",
-    "description": "Trello integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "monday-com",
-    "name": "monday.com",
-    "provider": "monday.com",
-    "category": "Productivity",
-    "description": "monday.com integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "clickup",
-    "name": "ClickUp",
-    "provider": "ClickUp",
-    "category": "Productivity",
-    "description": "ClickUp integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "airtable",
-    "name": "Airtable",
-    "provider": "Airtable",
-    "category": "Productivity",
-    "description": "Airtable integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "calendly",
-    "name": "Calendly",
-    "provider": "Calendly",
-    "category": "Productivity",
-    "description": "Calendly integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "confluence",
-    "name": "Confluence",
-    "provider": "Confluence",
-    "category": "Productivity",
-    "description": "Confluence integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "jira",
     "name": "Jira",
     "provider": "Jira",
     "category": "Productivity",
     "description": "Jira integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "linear",
-    "name": "Linear",
-    "provider": "Linear",
-    "category": "Productivity",
-    "description": "Linear integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
     "id": "google-drive",
@@ -77,67 +28,11 @@
     "description": "Google Drive integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "microsoft-onedrive",
-    "name": "Microsoft OneDrive",
-    "provider": "Microsoft OneDrive",
-    "category": "Productivity",
-    "description": "Microsoft OneDrive integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "dropbox",
     "name": "Dropbox",
     "provider": "Dropbox",
     "category": "Productivity",
     "description": "Dropbox integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "box",
-    "name": "Box",
-    "provider": "Box",
-    "category": "Productivity",
-    "description": "Box integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "docusign",
-    "name": "Docusign",
-    "provider": "Docusign",
-    "category": "Productivity",
-    "description": "Docusign integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "pandadoc",
-    "name": "PandaDoc",
-    "provider": "PandaDoc",
-    "category": "Productivity",
-    "description": "PandaDoc integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "typeform",
-    "name": "Typeform",
-    "provider": "Typeform",
-    "category": "Productivity",
-    "description": "Typeform integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "surveymonkey",
-    "name": "SurveyMonkey",
-    "provider": "SurveyMonkey",
-    "category": "Productivity",
-    "description": "SurveyMonkey integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "miro",
-    "name": "Miro",
-    "provider": "Miro",
-    "category": "Productivity",
-    "description": "Miro integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "todoist",
-    "name": "Todoist",
-    "provider": "Todoist",
-    "category": "Productivity",
-    "description": "Todoist integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
     "id": "zoom",
@@ -154,55 +49,6 @@
     "description": "Microsoft Teams integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "google-chat",
-    "name": "Google Chat",
-    "provider": "Google Chat",
-    "category": "Communication",
-    "description": "Google Chat integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "discord",
-    "name": "Discord",
-    "provider": "Discord",
-    "category": "Communication",
-    "description": "Discord integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "telegram",
-    "name": "Telegram",
-    "provider": "Telegram",
-    "category": "Communication",
-    "description": "Telegram integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "whatsapp-business",
-    "name": "WhatsApp Business",
-    "provider": "WhatsApp Business",
-    "category": "Communication",
-    "description": "WhatsApp Business integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "twilio",
-    "name": "Twilio",
-    "provider": "Twilio",
-    "category": "Communication",
-    "description": "Twilio integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "sendgrid",
-    "name": "SendGrid",
-    "provider": "SendGrid",
-    "category": "Communication",
-    "description": "SendGrid integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "outlook",
-    "name": "Outlook",
-    "provider": "Outlook",
-    "category": "Communication",
-    "description": "Outlook integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "gmail",
     "name": "Gmail",
     "provider": "Gmail",
@@ -217,32 +63,11 @@
     "description": "Salesforce integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "hubspot",
-    "name": "HubSpot",
-    "provider": "HubSpot",
-    "category": "CRM",
-    "description": "HubSpot integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "pipedrive",
     "name": "Pipedrive",
     "provider": "Pipedrive",
     "category": "CRM",
     "description": "Pipedrive integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "zoho-crm",
-    "name": "Zoho CRM",
-    "provider": "Zoho CRM",
-    "category": "CRM",
-    "description": "Zoho CRM integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "intercom",
-    "name": "Intercom",
-    "provider": "Intercom",
-    "category": "CRM",
-    "description": "Intercom integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
     "id": "zendesk",
@@ -252,144 +77,11 @@
     "description": "Zendesk integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "freshdesk",
-    "name": "Freshdesk",
-    "provider": "Freshdesk",
-    "category": "CRM",
-    "description": "Freshdesk integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "help-scout",
-    "name": "Help Scout",
-    "provider": "Help Scout",
-    "category": "CRM",
-    "description": "Help Scout integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "front",
-    "name": "Front",
-    "provider": "Front",
-    "category": "CRM",
-    "description": "Front integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "copper",
-    "name": "Copper",
-    "provider": "Copper",
-    "category": "CRM",
-    "description": "Copper integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "mailchimp",
     "name": "Mailchimp",
     "provider": "Mailchimp",
     "category": "Marketing",
     "description": "Mailchimp integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "klaviyo",
-    "name": "Klaviyo",
-    "provider": "Klaviyo",
-    "category": "Marketing",
-    "description": "Klaviyo integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "activecampaign",
-    "name": "ActiveCampaign",
-    "provider": "ActiveCampaign",
-    "category": "Marketing",
-    "description": "ActiveCampaign integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "brevo",
-    "name": "Brevo",
-    "provider": "Brevo",
-    "category": "Marketing",
-    "description": "Brevo integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "constant-contact",
-    "name": "Constant Contact",
-    "provider": "Constant Contact",
-    "category": "Marketing",
-    "description": "Constant Contact integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "google-ads",
-    "name": "Google Ads",
-    "provider": "Google Ads",
-    "category": "Marketing",
-    "description": "Google Ads integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "meta",
-    "name": "Meta",
-    "provider": "Meta",
-    "category": "Marketing",
-    "description": "Meta integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "linkedin",
-    "name": "LinkedIn",
-    "provider": "LinkedIn",
-    "category": "Marketing",
-    "description": "LinkedIn integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "x",
-    "name": "X",
-    "provider": "X",
-    "category": "Marketing",
-    "description": "X integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "tiktok-for-business",
-    "name": "TikTok for Business",
-    "provider": "TikTok for Business",
-    "category": "Marketing",
-    "description": "TikTok for Business integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "segment",
-    "name": "Segment",
-    "provider": "Segment",
-    "category": "Analytics",
-    "description": "Segment integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "amplitude",
-    "name": "Amplitude",
-    "provider": "Amplitude",
-    "category": "Analytics",
-    "description": "Amplitude integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "mixpanel",
-    "name": "Mixpanel",
-    "provider": "Mixpanel",
-    "category": "Analytics",
-    "description": "Mixpanel integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "posthog",
-    "name": "PostHog",
-    "provider": "PostHog",
-    "category": "Analytics",
-    "description": "PostHog integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "datadog",
-    "name": "Datadog",
-    "provider": "Datadog",
-    "category": "Analytics",
-    "description": "Datadog integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "sentry",
-    "name": "Sentry",
-    "provider": "Sentry",
-    "category": "Analytics",
-    "description": "Sentry integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
     "id": "google-analytics",
@@ -399,130 +91,11 @@
     "description": "Google Analytics integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "looker",
-    "name": "Looker",
-    "provider": "Looker",
-    "category": "Analytics",
-    "description": "Looker integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "tableau",
-    "name": "Tableau",
-    "provider": "Tableau",
-    "category": "Analytics",
-    "description": "Tableau integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "heap",
-    "name": "Heap",
-    "provider": "Heap",
-    "category": "Analytics",
-    "description": "Heap integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "github",
     "name": "GitHub",
     "provider": "GitHub",
     "category": "Developer tools",
     "description": "GitHub integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "gitlab",
-    "name": "GitLab",
-    "provider": "GitLab",
-    "category": "Developer tools",
-    "description": "GitLab integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "bitbucket",
-    "name": "Bitbucket",
-    "provider": "Bitbucket",
-    "category": "Developer tools",
-    "description": "Bitbucket integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "vercel",
-    "name": "Vercel",
-    "provider": "Vercel",
-    "category": "Developer tools",
-    "description": "Vercel integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "netlify",
-    "name": "Netlify",
-    "provider": "Netlify",
-    "category": "Developer tools",
-    "description": "Netlify integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "render",
-    "name": "Render",
-    "provider": "Render",
-    "category": "Developer tools",
-    "description": "Render integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "amazon-web-services",
-    "name": "Amazon Web Services",
-    "provider": "Amazon Web Services",
-    "category": "Developer tools",
-    "description": "Amazon Web Services integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "microsoft-azure",
-    "name": "Microsoft Azure",
-    "provider": "Microsoft Azure",
-    "category": "Developer tools",
-    "description": "Microsoft Azure integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "google-cloud",
-    "name": "Google Cloud",
-    "provider": "Google Cloud",
-    "category": "Developer tools",
-    "description": "Google Cloud integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "supabase",
-    "name": "Supabase",
-    "provider": "Supabase",
-    "category": "Developer tools",
-    "description": "Supabase integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "neon",
-    "name": "Neon",
-    "provider": "Neon",
-    "category": "Developer tools",
-    "description": "Neon integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "firebase",
-    "name": "Firebase",
-    "provider": "Firebase",
-    "category": "Developer tools",
-    "description": "Firebase integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "heroku",
-    "name": "Heroku",
-    "provider": "Heroku",
-    "category": "Developer tools",
-    "description": "Heroku integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "docker",
-    "name": "Docker",
-    "provider": "Docker",
-    "category": "Developer tools",
-    "description": "Docker integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "atlassian",
-    "name": "Atlassian",
-    "provider": "Atlassian",
-    "category": "Developer tools",
-    "description": "Atlassian integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
     "id": "auth0",
@@ -532,34 +105,6 @@
     "description": "Auth0 integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "okta",
-    "name": "Okta",
-    "provider": "Okta",
-    "category": "Identity",
-    "description": "Okta integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "clerk",
-    "name": "Clerk",
-    "provider": "Clerk",
-    "category": "Identity",
-    "description": "Clerk integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "workos",
-    "name": "WorkOS",
-    "provider": "WorkOS",
-    "category": "Identity",
-    "description": "WorkOS integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "microsoft-entra-id",
-    "name": "Microsoft Entra ID",
-    "provider": "Microsoft Entra ID",
-    "category": "Identity",
-    "description": "Microsoft Entra ID integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "shopify",
     "name": "Shopify",
     "provider": "Shopify",
@@ -567,136 +112,10 @@
     "description": "Shopify integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   },
   {
-    "id": "woocommerce",
-    "name": "WooCommerce",
-    "provider": "WooCommerce",
-    "category": "Ecommerce & payments",
-    "description": "WooCommerce integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "bigcommerce",
-    "name": "BigCommerce",
-    "provider": "BigCommerce",
-    "category": "Ecommerce & payments",
-    "description": "BigCommerce integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
     "id": "stripe",
     "name": "Stripe",
     "provider": "Stripe",
     "category": "Ecommerce & payments",
     "description": "Stripe integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "paypal",
-    "name": "PayPal",
-    "provider": "PayPal",
-    "category": "Ecommerce & payments",
-    "description": "PayPal integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "razorpay",
-    "name": "Razorpay",
-    "provider": "Razorpay",
-    "category": "Ecommerce & payments",
-    "description": "Razorpay integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "paddle",
-    "name": "Paddle",
-    "provider": "Paddle",
-    "category": "Ecommerce & payments",
-    "description": "Paddle integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "chargebee",
-    "name": "Chargebee",
-    "provider": "Chargebee",
-    "category": "Ecommerce & payments",
-    "description": "Chargebee integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "square",
-    "name": "Square",
-    "provider": "Square",
-    "category": "Ecommerce & payments",
-    "description": "Square integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "adyen",
-    "name": "Adyen",
-    "provider": "Adyen",
-    "category": "Ecommerce & payments",
-    "description": "Adyen integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "quickbooks",
-    "name": "QuickBooks",
-    "provider": "QuickBooks",
-    "category": "Finance",
-    "description": "QuickBooks integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "xero",
-    "name": "Xero",
-    "provider": "Xero",
-    "category": "Finance",
-    "description": "Xero integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "plaid",
-    "name": "Plaid",
-    "provider": "Plaid",
-    "category": "Finance",
-    "description": "Plaid integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "wise",
-    "name": "Wise",
-    "provider": "Wise",
-    "category": "Finance",
-    "description": "Wise integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "coinbase",
-    "name": "Coinbase",
-    "provider": "Coinbase",
-    "category": "Finance",
-    "description": "Coinbase integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "gusto",
-    "name": "Gusto",
-    "provider": "Gusto",
-    "category": "HR",
-    "description": "Gusto integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "bamboohr",
-    "name": "BambooHR",
-    "provider": "BambooHR",
-    "category": "HR",
-    "description": "BambooHR integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "rippling",
-    "name": "Rippling",
-    "provider": "Rippling",
-    "category": "HR",
-    "description": "Rippling integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "deel",
-    "name": "Deel",
-    "provider": "Deel",
-    "category": "HR",
-    "description": "Deel integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
-  },
-  {
-    "id": "greenhouse",
-    "name": "Greenhouse",
-    "provider": "Greenhouse",
-    "category": "HR",
-    "description": "Greenhouse integration. OAuth support, available scopes and current setup requirements must be confirmed from the provider's official developer documentation."
   }
 ]
